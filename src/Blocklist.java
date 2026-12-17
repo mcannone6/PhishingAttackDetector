@@ -41,4 +41,10 @@ public class Blocklist {
             return false;
         }
     }
+    public void setadataggiornamento(LocalDate tempdata){
+            dataAggiornamento=tempdata;
+    }
+    public void getaggiornamento(){
+        System.out.println("l'ultimo aggiornamento della blocklist "+nome+" risale al : "+dataAggiornamento);
+    }
 }
