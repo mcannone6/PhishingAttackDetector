@@ -1,0 +1,113 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef3f7;
+    color: #222222;
+    margin: 0;
+}
+
+/* Riquadro principale centrato e diviso in due colonne */
+.contenitore {
+    display: flex;
+    width: 820px;
+    margin: 70px auto;
+    background-color: white;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Colonna sinistra */
+.colonna-sinistra {
+    width: 40%;
+    background-color: #163a5f;
+    color: white;
+    padding: 36px;
+}
+
+.colonna-sinistra h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.colonna-sinistra p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.colonna-sinistra ul {
+    padding-left: 18px;
+    margin-top: 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.nota {
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+/* Colonna destra */
+.colonna-destra {
+    width: 60%;
+    padding: 36px 40px;
+}
+
+.colonna-destra h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #163a5f;
+}
+
+.sottotitolo {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 26px;
+}
+
+/* Modulo di input */
+.campo {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b8c2cc;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #163a5f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.link {
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.link a {
+    color: #163a5f;
+    text-decoration: none;
+}

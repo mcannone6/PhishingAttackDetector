@@ -1,0 +1,151 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fdf8f2;
+    color: #2c241e;
+    margin: 0;
+}
+
+/* Barra arancione in alto */
+.testata {
+    background-color: #d95d24;
+    color: white;
+    text-align: center;
+    padding: 24px 20px;
+}
+
+.logo {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.sottotitolo-logo {
+    font-size: 14px;
+    color: #ffe8d6;
+}
+
+/* Scheda centrale della ricetta */
+.scheda {
+    background-color: white;
+    width: 560px;
+    margin: 40px auto 50px auto;
+    padding: 40px 44px;
+    border: 1px solid #eadfd5;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.categoria {
+    font-size: 12px;
+    font-weight: bold;
+    color: #d95d24;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.scheda h1 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 26px;
+    color: #2c241e;
+}
+
+.intro {
+    font-size: 15px;
+    color: #5c5047;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.scheda h2 {
+    font-size: 19px;
+    color: #d95d24;
+    margin-top: 0;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0e4d8;
+}
+
+.ingredienti {
+    padding-left: 20px;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.passaggio {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #443b34;
+    margin-bottom: 28px;
+}
+
+/* Riquadro sospetto con il modulo */
+.box-blocco {
+    background-color: #fff6ee;
+    border: 2px solid #d95d24;
+    border-radius: 6px;
+    padding: 28px 30px;
+}
+
+.box-blocco h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 19px;
+    color: #b83b0e;
+}
+
+.box-blocco p {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #443b34;
+}
+
+/* Campi del form */
+.campo {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d6c7ba;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #d95d24;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* Piè di pagina */
+.footer {
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    color: #7a6b60;
+    border-top: 1px solid #eadfd5;
+    background-color: white;
+}

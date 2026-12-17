@@ -1,0 +1,197 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+    color: #222222;
+    margin: 0;
+}
+
+/* Barra blu scuro in alto */
+.barra-poliba {
+    background-color: #003d73;
+    color: white;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sigla {
+    background-color: white;
+    color: #003d73;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+.nome {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.lingua a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 0 4px;
+}
+
+/* Barra grigia del percorso */
+.percorso {
+    background-color: #e6ebf1;
+    color: #4a5568;
+    font-size: 13px;
+    padding: 12px 40px;
+    border-bottom: 1px solid #d2dbe6;
+}
+
+/* Titolo sopra i due riquadri */
+.intestazione-pagina {
+    width: 880px;
+    margin: 36px auto 24px auto;
+}
+
+.intestazione-pagina h1 {
+    margin: 0 0 10px 0;
+    font-size: 26px;
+    color: #003d73;
+}
+
+.intestazione-pagina p {
+    margin: 0;
+    font-size: 15px;
+    color: #555555;
+    line-height: 1.5;
+}
+
+/* Due riquadri affiancati */
+.contenitore {
+    width: 880px;
+    margin: 0 auto 50px auto;
+    display: flex;
+    gap: 28px;
+}
+
+.box-login,
+.box-identita {
+    background-color: white;
+    border: 1px solid #d8dee6;
+    border-top: 4px solid #003d73;
+    border-radius: 6px;
+    padding: 34px;
+    box-sizing: border-box;
+}
+
+.box-login {
+    width: 55%;
+}
+
+.box-identita {
+    width: 45%;
+}
+
+.box-login h2,
+.box-identita h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 20px;
+    color: #003d73;
+}
+
+.testo-box {
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 26px;
+}
+
+/* Modulo di login */
+.campo {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #bfc9d4;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #005b9f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.link-sotto {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.link-sotto a {
+    color: #005b9f;
+    text-decoration: none;
+}
+
+/* Pulsanti SPID e CIE (sono semplici link decorati) */
+.btn-spid,
+.btn-cie {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.btn-spid {
+    background-color: #0066cc;
+    color: white;
+}
+
+.btn-cie {
+    background-color: #ffffff;
+    color: #003d73;
+    border: 2px solid #003d73;
+}
+
+.nota-esse3 {
+    background-color: #f4f7fa;
+    border-left: 3px solid #005b9f;
+    padding: 14px;
+    margin-top: 26px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #444444;
+}
+
+/* Piè di pagina */
+.footer {
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    color: #666666;
+    border-top: 1px solid #d8dee6;
+    background-color: white;
+}

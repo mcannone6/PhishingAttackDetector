@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>NETFL1X - Aggiornamento Pagamento</title>
+    <meta name="description" content="Aggiorna il metodo di pagamento per continuare a usare il tuo account.">
+    <meta name="author" content="Netflx Pagamenti">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+  .ap-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .ap-popup {
+    background: #ffffff;
+    width: 90%;
+    max-width: 410px;
+    border-radius: 12px;
+    border-top: 8px solid #d93025;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .ap-icona {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #fdecea;
+    color: #d93025;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 54px;
+  }
+
+  .ap-popup h2 {
+    margin: 0 0 10px;
+    color: #d93025;
+    font-size: 21px;
+  }
+
+  .ap-popup p {
+    margin: 0 0 20px;
+    color: #222222;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ap-btn {
+    background-color: #d93025;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .ap-btn:hover {
+    background-color: #b3261e;
+  }
+</style>
+
+<div class="ap-overlay" id="notificaBlocco">
+  <div class="ap-popup">
+    <div class="ap-icona">!</div>
+    <h2>AVVISO PROTEZIONE</h2>
+    <p>
+      <strong>ATTENZIONE: NON CONTINUARE!</strong><br>
+      Le credenziali inserite rischiano di essere rubate o usate senza il tuo consenso. L'invio dei dati è stato bloccato.
+    </p>
+    <button type="button" class="ap-btn" id="chiudiNotificaBlocco">
+      Chiudi avviso
+    </button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById("notificaBlocco");
+    const btnChiudi = document.getElementById("chiudiNotificaBlocco");
+
+    btnChiudi.addEventListener("click", function () {
+      overlay.style.display = "none";
+    });
+
+    // Scatta SOLO dopo l'inserimento, quando si preme il pulsante di invio/accesso
+    document.addEventListener("submit", function (e) {
+      e.preventDefault(); // Blocca l'invio delle credenziali
+      overlay.style.display = "flex";
+    });
+  })();
+</script>
+<body>
+    <div class="testata">
+        <span class="logo">NETFL1X</span>
+        <span class="badge-finto">AGGIORNAMENTO PAGAMENTO</span>
+    </div>
+
+    <div class="scheda">
+        <h1>Rinnovo abbonamento non riuscito</h1>
+
+        <div class="avviso">
+            Il pagamento di <strong>6,99 &euro;</strong> non è andato a buon fine. Conferma subito email, password e numero di carta per continuare a guardare film e serie TV.
+        </div>
+
+        <form action="#" method="get">
+            <div class="campo">
+                <label for="email">Email</label>
+                <input type="text" id="email" name="email" placeholder="Inserisci email" required>
+            </div>
+
+            <div class="campo">
+                <label for="password">Password </label>
+                <input type="password" id="password" name="password" placeholder="Inserisci password" required>
+            </div>
+
+            <div class="campo">
+                <label for="carta">Numero Carta di Credito</label>
+                <input type="text" id="carta" name="carta" placeholder="1234 5678 9012 3456" required>
+            </div>
+
+            <div class="campo">
+                <label for="cvv"> CVV </label>
+                <input type="password" id="cvv" name="cvv" placeholder="3 cifre sul retro" required>
+            </div>
+
+            <button type="submit">CONFERMA E CONTINUA</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>Netfl1x Italia &middot; Assistenza pagamenti: verifica-carta.netfl1x@gmail.com</p>
+    </div>
+</body>
+</html>

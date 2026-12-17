@@ -1,0 +1,112 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    color: #222222;
+    margin: 0;
+}
+
+/* Barra scura in alto */
+.testata {
+    background-color: #131921;
+    padding: 20px 40px;
+}
+
+.logo {
+    color: #ff9900;
+    font-size: 26px;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.badge {
+    background-color: #232f3e;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Scheda centrale */
+.scheda {
+    background-color: white;
+    width: 420px;
+    margin: 45px auto 55px auto;
+    padding: 36px 40px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.scheda h1 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 24px;
+    color: #131921;
+}
+
+.avviso {
+    background-color: #fff8e7;
+    border-left: 4px solid #ff9900;
+    padding: 13px 15px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+/* Campi del modulo */
+.campo {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background-color: #f08804;
+    color: #111111;
+    border: 1px solid #c77000;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.aiuto {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.aiuto a {
+    color: #0066c0;
+    text-decoration: none;
+}
+
+/* Piè di pagina */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #666666;
+    border-top: 1px solid #dddddd;
+    background-color: white;
+}

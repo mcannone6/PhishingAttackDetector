@@ -1,0 +1,110 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef5f0;
+    color: #1f2922;
+    margin: 0;
+}
+
+/* Barra verde in alto con bordo oro */
+.testata {
+    background-color: #157347;
+    padding: 22px 40px;
+    border-bottom: 4px solid #f5b800;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    margin-right: 14px;
+}
+
+.badge {
+    background-color: #f5b800;
+    color: #1f2922;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Scheda centrale */
+.scheda {
+    background-color: white;
+    width: 470px;
+    margin: 40px auto 50px auto;
+    padding: 38px 42px;
+    border: 2px solid #157347;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.codice-vincita {
+    font-size: 12px;
+    font-weight: bold;
+    color: #157347;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.scheda h1 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 23px;
+    color: #115c39;
+    line-height: 1.3;
+}
+
+.box-premio {
+    background-color: #fffbe6;
+    border: 1px solid #f5b800;
+    padding: 14px 16px;
+    margin-bottom: 26px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+/* Campi del modulo */
+.campo {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c5d1c9;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #157347;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Piè di pagina */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #5c6b61;
+    border-top: 1px solid #d5e0d8;
+    background-color: white;
+}

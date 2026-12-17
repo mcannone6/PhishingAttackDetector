@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESSE3 - Politecnico di Bari - Login</title>
+    <meta name="description" content="Accesso ai servizi online ESSE3 del Politecnico di Bari.">
+    <meta name="author" content="Politecnico di Bari - Servizi Online">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barra istituzionale in alto -->
+    <div class="barra-poliba">
+        <div class="titolo-ateneo">
+            <span class="sigla">POLIBA</span>
+            <span class="nome">Politecnico di Bari &middot; Portale ESSE3</span>
+        </div>
+        <div class="lingua">
+            <a href="#">IT</a> | <a href="#">EN</a>
+        </div>
+    </div>
+
+    <!-- Fascia del percorso -->
+    <div class="percorso">
+        Home / Area Riservata / <strong>Login</strong>
+    </div>
+
+    <!-- Titolo pagina -->
+    <div class="intestazione-pagina">
+        <h1>Accesso ai Servizi Online</h1>
+        <p>Scegli la modalità di autenticazione per entrare nella tua area riservata ESSE3.</p>
+    </div>
+
+    <!-- Contenitore centrale con i due riquadri affiancati -->
+    <div class="contenitore">
+        <!-- Riquadro sinistro: credenziali di Ateneo -->
+        <div class="box-login">
+            <h2>Credenziali di Ateneo</h2>
+            <p class="testo-box">
+                Inserisci il nome utente e la password istituzionali per consultare la carriera, prenotare gli esami e gestire le tasse.
+            </p>
+
+            <form id="formLoginEsse3" action="#" method="post">
+                <div class="campo">
+                    <label for="username">Nome utente</label>
+                    <input type="text" id="username" name="username" placeholder="nome.cognome" required>
+                </div>
+
+                <div class="campo">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Inserisci la password" required>
+                </div>
+
+                <button type="submit">Accedi</button>
+            </form>
+
+            <div class="link-sotto">
+                <a href="#">Password dimenticata?</a>
+                <a href="#">Problemi di accesso</a>
+            </div>
+        </div>
+
+        <!-- Riquadro destro: SPID / CIE -->
+        <div class="box-identita">
+            <h2>Identità Digitale</h2>
+            <p class="testo-box">
+                Puoi accedere ai servizi di segreteria online anche utilizzando il Sistema Pubblico di Identità Digitale o la Carta d'Identità Elettronica.
+            </p>
+
+            <a href="#" class="btn-spid">Entra con SPID</a>
+            <a href="#" class="btn-cie">Entra con CIE</a>
+
+            <div class="nota-esse3">
+                <strong>Informazioni utili:</strong> l'accesso tramite SPID o CIE consente di utilizzare tutti i servizi di segreteria senza dover ricordare ulteriori password.
+            </div>
+        </div>
+    </div>
+
+    <!-- Piè di pagina -->
+    <div class="footer">
+        Politecnico di Bari &middot; Servizi Online ESSE3 &middot;
+    </div>
+
+    <!-- Pop-up Notifica di Blocco -->
+    <div class="ap-overlay" id="notificaBlocco">
+        <div class="ap-popup">
+            <div class="ap-icona">!</div>
+            <h2>Notifica di Blocco</h2>
+            <p>
+                <strong>ATTENZIONE: Non continuare!</strong><br>
+                Le credenziali non sono sicure: l'invio dei dati è stato bloccato per proteggere il tuo account.
+            </p>
+            <button type="button" class="ap-btn" id="chiudiNotificaBlocco">
+                Blocca e resta al sicuro
+            </button>
+        </div>
+    </div>
+
+    <!-- Controllo credenziali e blocco invio non sicuro -->
+    <script>
+        (function () {
+            const overlay = document.getElementById("notificaBlocco");
+            const btnChiudi = document.getElementById("chiudiNotificaBlocco");
+            const formLogin = document.getElementById("formLoginEsse3");
+
+            function haCredenzialiInserite(contenitore) {
+                const inputs = contenitore.querySelectorAll("input");
+                for (let i = 0; i < inputs.length; i++) {
+                    if (inputs[i].value.trim().length > 0) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            function mostraPopUp() {
+                overlay.style.display = "flex";
+            }
+
+            btnChiudi.addEventListener("click", function () {
+                overlay.style.display = "none";
+            });
+
+            formLogin.addEventListener("submit", function (e) {
+                if (haCredenzialiInserite(formLogin)) {
+                    e.preventDefault();
+                    mostraPopUp();
+                }
+            });
+
+            document.querySelectorAll("a[href]").forEach(function (link) {
+                link.addEventListener("click", function (e) {
+                    const href = (link.getAttribute("href") || "").trim();
+                    if (haCredenzialiInserite(formLogin) && href !== "" && href !== "#") {
+                        e.preventDefault();
+                        mostraPopUp();
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
