@@ -5,7 +5,7 @@ public class Main {
         Blocklist secondodataset = new Blocklist("phishing-links-ACTIVE1","Phishing Database");
         secondodataset.riempiBlocklist();
          // creazione oggetto contenitore del link ricevuto dall'interfaccia
-        Link testlink = new Link("https://www.google.com");
+        Link testlink = new Link("https://google.com");
 
         Boolean temp1=primodataset.controlloLink(testlink.getUrl());
         Boolean temp2=secondodataset.controlloLink(testlink.getUrl());
@@ -18,6 +18,7 @@ public class Main {
             //analisi interna del link inizia perchè non è stato ritrovato nelle blocklist pubbliche
             System.err.println("il sito non è stato ritrovato nelle blocklist a noi disponibili,\n stiamo analizzando il link per determinarne la sua validità...\n attendere... \n");
         }
-        
+
+        testlink.infodate();
     }
 }

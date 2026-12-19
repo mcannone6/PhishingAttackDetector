@@ -18,5 +18,6 @@
             "mainClass": "Main",
             "cwd": "${workspaceFolder}"
         }
+        
     ]
 }
