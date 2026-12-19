@@ -1,4 +1,5 @@
 import java.time.*;
+import java.time.temporal.ChronoUnit;
 import java.net.URI;
 import java.net.http.*;
 import java.net.http.HttpResponse.BodyHandlers;
@@ -11,15 +12,50 @@ public class Link {
     private LocalDate dataCreazione;
     private LocalDate dataUltimaModifica;
     private LocalDate dataScadenza;
-    private String registrar;
     private boolean certificatoValido= false;
     private int visualizzazioni,visualizzazionigiorno;
-    private int punteggiopericolosita;
+    private int percpericolosita;
     public Link(String url) {
         this.url = url;
+        normalizzazione();
     }
     public String getUrl() {
         return url;
+        
+    }
+
+    private void normalizzazione() {
+        //Controlla che il link non sia nullo o vuoto
+        if (this.url == null || this.url.trim().isEmpty()) {
+            this.url = "";
+            return;
+        }
+
+        String risultato = this.url.trim();
+
+        // Rimuove eventuale http:// o https:// iniziale per evitare duplicati
+        risultato = risultato.replaceFirst("(?i)^https?://", "");
+
+        //Rimuove "www." se presente all'inizio
+        risultato = risultato.replaceFirst("(?i)^www\\.", "");
+
+        //Tiene solo l'inizio del dominio (taglia via /, ? o # se presenti)
+        int taglio = risultato.length();
+        for (char sep : new char[]{'/', '?', '#'}) {
+            int idx = risultato.indexOf(sep);
+            if (idx != -1 && idx < taglio) {
+                taglio = idx;
+            }
+        }
+        risultato = risultato.substring(0, taglio).toLowerCase();
+
+        if (risultato.isEmpty()) {
+            this.url = "";
+            return;
+        }
+
+        // 3. Aggiunge "https://" all'inizio
+        this.url = "https://" + risultato;
     }
 
     public String getDescrizione() {
@@ -37,40 +73,29 @@ public class Link {
     protected void setPericoloso(Boolean pericoloso) {
         this.pericoloso = pericoloso;
     }
-    private void cercaregistrar(){
-        String temp = cercaDatiurl();
-        if(temp!=null){
-        try{
-            JsonObject jsoniniziale = JsonParser.parseString(temp).getAsJsonObject(); // conversione della risposta.body() passata dal metodo di ricerca in json
-            if (!jsoniniziale.has("events")) {
-                System.out.println("non siamo riusciti a risalire alle date di creazione e di scadenza, \n il protocollo RDAP non ha restituito dei valori appropriati per il controllo.");
-                return;
-            }
-            JsonArray eventi = jsoniniziale.getAsJsonArray("events");
-            for (JsonElement elemento : eventi) {
-                JsonObject evento = elemento.getAsJsonObject();
-                String azione = evento.get("eventAction").getAsString();
-                String testoData = evento.get("eventDate").getAsString();
-
-                    if (azione.equals("registration")) {
-                        dataCreazione = OffsetDateTime.parse(testoData).toLocalDate();
-                        System.out.println("la data di creazione del sito che abbiamo trovato è " + dataCreazione);
-                    } else if (azione.equals("last changed")) {
-                        dataUltimaModifica = OffsetDateTime.parse(testoData).toLocalDate();
-                        System.out.println("la data di ultima modifica del sito che abbiamo trovato è " + dataUltimaModifica);
-                    } else if (azione.equals("expiration")) {
-                        dataScadenza = OffsetDateTime.parse(testoData).toLocalDate();
-                        System.out.println("la data di scadenza del sito che abbiamo trovato è " + dataScadenza);
-                    }
-                }
-                
-            } catch (Exception e) {   // JSON non valido o campi mancanti
-            e.printStackTrace();
-                return;
-            }
-        }
+    public int getPerc(){
+        return percpericolosita;
     }
-    public void hacertificato(){
+    public void risultatoanalisi(){
+        if(certificatoValido==false){
+            pericoloso=true;
+            return;
+        }
+        if (dataCreazione!=null||dataScadenza!=null){
+            //conversione delle date in giorni e calcolo della differenza tra le due date con un eventuale conversione a valore assoluto perchè magari qualchè valore è negativo 
+            int numgiorni=Math.absExact(toIntExact(ChronoUnit.DAYS.between(dataCreazione, LocalDate.now())));
+            if(numgiorni<=30){
+                percpericolosita=70;
+            }else if(numgiorni>30||numgiorni<=180){
+                percpericolosita=50;
+            }else{
+                percpericolosita=30;
+            }
+
+        }
+        pericoloso=true;
+    }
+    private void hacertificato(){
         String urlprincipale;
         try {
             URI urltemp = URI.create(url);
@@ -100,7 +125,7 @@ public class Link {
         }
         System.out.println(certificatoValido);
     }
-    public void infodate(){
+    private void infodate(){
         String temp = cercaDatiurl();
         if(temp!=null){
         try{
