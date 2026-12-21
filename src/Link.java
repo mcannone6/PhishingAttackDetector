@@ -13,7 +13,7 @@ public class Link {
     private LocalDate dataUltimaModifica;
     private LocalDate dataScadenza;
     private boolean certificatoValido= false;
-    private int visualizzazioni,visualizzazionigiorno;
+    private int popolarita;
     private int percpericolosita;
     public Link(String url) {
         this.url = url;
@@ -53,8 +53,6 @@ public class Link {
             this.url = "";
             return;
         }
-
-        // 3. Aggiunge "https://" all'inizio
         this.url = "https://" + risultato;
     }
 
@@ -77,23 +75,46 @@ public class Link {
         return percpericolosita;
     }
     public void risultatoanalisi(){
-        if(certificatoValido==false){
-            pericoloso=true;
-            return;
-        }
+        if(certificatoValido==false)
+            percpericolosita=30;
+
         if (dataCreazione!=null||dataScadenza!=null){
-            //conversione delle date in giorni e calcolo della differenza tra le due date con un eventuale conversione a valore assoluto perchè magari qualchè valore è negativo 
-            int numgiorni=Math.absExact(toIntExact(ChronoUnit.DAYS.between(dataCreazione, LocalDate.now())));
-            if(numgiorni<=30){
-                percpericolosita=70;
-            }else if(numgiorni>30||numgiorni<=180){
-                percpericolosita=50;
+            //conversione delle date in giorni e calcolo della differenza tra le due date con un eventuale conversione a valore assoluto perchè magari qualchè valore è negativo
+            int numgiornicreaz=Math.absExact((int)(ChronoUnit.DAYS.between(dataCreazione, LocalDate.now())));
+            int numgiorniscad=Math.absExact((int)(ChronoUnit.DAYS.between(dataScadenza, LocalDate.now())));
+            int numgiornimod=Math.absExact((int)(ChronoUnit.DAYS.between(dataUltimaModifica, LocalDate.now())));
+            
+            if(numgiornicreaz<=30){
+                percpericolosita=percpericolosita+40;
+            }else if(numgiornicreaz>30||numgiornicreaz<=180){
+                percpericolosita=percpericolosita+20;
             }else{
-                percpericolosita=30;
+                percpericolosita=percpericolosita+10;
             }
 
+            if(numgiorniscad<=360){
+                    percpericolosita=percpericolosita+10;
+                }
+            if(numgiornimod<=7){
+                    percpericolosita=percpericolosita+10;
+            }
+
+            if(popolarita==0){
+                percpericolosita=percpericolosita+5;
+            }else if(popolarita<1000){
+                percpericolosita=percpericolosita-5;
+            }
         }
         pericoloso=true;
+    }
+    private void infotrafficolink(){
+        PopularityList p = new PopularityList();
+        if(p.controlloLink(url)==null){
+            //il link non è tra i link più popolari ... non è un grande problema ma va segnalato
+            popolarita=0;
+        }else{
+            popolarita=p.controlloLink(url);
+        }
     }
     private void hacertificato(){
         String urlprincipale;
