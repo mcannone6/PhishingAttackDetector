@@ -106,9 +106,10 @@ public class Link {
         }
     }
     public void risultatoanalisi(){
+        hacertificato();
         if(certificatoValido==false)
             percpericolosita=30;
-
+        infodate();
         if (dataCreazione!=null||dataScadenza!=null){
             //conversione delle date in giorni e calcolo della differenza tra le due date con un eventuale conversione a valore assoluto perchè magari qualchè valore è negativo
             int numgiornicreaz=Math.absExact((int)(ChronoUnit.DAYS.between(dataCreazione, LocalDate.now())));
@@ -129,7 +130,7 @@ public class Link {
             if(numgiornimod<=7){
                     percpericolosita=percpericolosita+10;
             }
-
+            infotrafficolink();
             if(popolarita==0){
                 percpericolosita=percpericolosita+5;
             }else if(popolarita<1000){
