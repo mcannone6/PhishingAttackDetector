@@ -15,6 +15,7 @@ public class Link {
     private boolean certificatoValido= false;
     private int popolarita;
     private int percpericolosita;
+    private boolean RDAPprotocollo;
     public Link(String url) {
         this.url = url;
         normalizzazione();
@@ -23,7 +24,24 @@ public class Link {
         return url;
         
     }
-
+    public LocalDate getDataCreazione() {
+        return dataCreazione;
+    }
+    public LocalDate getDataUltimaModifica() {
+        return dataUltimaModifica;
+    }
+    public LocalDate getDataScadenza() {
+        return dataScadenza;
+    }
+    public boolean isCertificatoValido() {
+        return certificatoValido;
+    }
+    public int getPopolarita() {
+        return popolarita;
+    }
+    public int getPercpericolosita() {
+        return percpericolosita;
+    }
     private void normalizzazione() {
         //Controlla che il link non sia nullo o vuoto
         if (this.url == null || this.url.trim().isEmpty()) {
@@ -71,8 +89,21 @@ public class Link {
     protected void setPericoloso(Boolean pericoloso) {
         this.pericoloso = pericoloso;
     }
-    public int getPerc(){
-        return percpericolosita;
+    public boolean analisiblocklist(){
+        Blocklist primodataset = new Blocklist("feed","OpenPhish");
+        Blocklist secondodataset = new Blocklist("phishing-links-ACTIVE1","Phishing Database");
+        
+        boolean temp1=primodataset.controlloLink(getUrl());
+        boolean temp2=secondodataset.controlloLink(getUrl());
+        if(temp1==true||temp2==true){
+            // l'analisi non continua il sito è pericoloso viene già mostrato a schermo il risultato ... pericoloso al 100%
+            System.out.println("sito ritrovato nelle blocklist pubbliche, il sito è considerato malevolo \n PERICOLO NON LO USARE!\n");
+            return pericoloso=true;
+        }else{
+            //analisi interna del link inizia perchè non è stato ritrovato nelle blocklist pubbliche
+            System.out.println("il sito non è stato ritrovato nelle blocklist a noi disponibili,\n stiamo analizzando il link per determinarne la sua validità...\n attendere... \n");
+            return pericoloso=false;
+        }
     }
     public void risultatoanalisi(){
         if(certificatoValido==false)
@@ -200,6 +231,7 @@ public class Link {
             return null;
            
             }
+            RDAPprotocollo=true;
             return rispostaserver.body();
         } catch (IOException e) {
             System.out.println("si è verificato un errore ");
@@ -208,6 +240,11 @@ public class Link {
             System.out.println("si è verificato un errore ");
             e.printStackTrace();
         }
+        RDAPprotocollo=false;
         return null;// se è arrivato fino alla fine del metodo senza restituire nulla c'è stato un errore nella richiesta
     }
+    public boolean isRDAPprotocollo() {
+        return RDAPprotocollo;
+    }
+    
 }

@@ -38,5 +38,6 @@ public class PopularityList {
         if(linkPopolari.containsValue(url)){
             return linkPopolari.get(url);
         }
+        return null;
     }
 }
