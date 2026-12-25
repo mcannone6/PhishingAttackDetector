@@ -1,4 +1,10 @@
 import java.util.Date;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.Instant;
 
 public class Link {
     private String url;
@@ -46,6 +52,30 @@ public class Link {
         // 3. Aggiunge "https://" all'inizio
         this.url = "https://" + risultato;
     }
+
+public void salvaRisultatoAnalisi(String tipologia) {
+    String dbUrl = "jdbc:mysql://localhost:3306/tuo_database";
+    String utente = "root";
+    String password = System.getenv("DB_PASSWORD");
+
+    String sql = "INSERT INTO t1 (link, data_scansione, tipologia) VALUES (?, ?, ?)";
+
+    String valoreTipologia = (tipologia == null || tipologia.trim().isEmpty())
+            ? (Boolean.TRUE.equals(this.pericoloso) ? "pericoloso" : "sicuro")
+            : tipologia.trim();
+
+    try (Connection conn = DriverManager.getConnection(dbUrl, utente, password);
+         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+        pstmt.setString(1, this.url);
+        pstmt.setTimestamp(2, Timestamp.from(Instant.now()));
+        pstmt.setString(3, valoreTipologia);
+        pstmt.executeUpdate();
+
+    } catch (SQLException e) {
+        System.err.println("Errore durante il salvataggio su MySQL: " + e.getMessage());
+    }
+}
 
     public String getUrl() {
         return url;
