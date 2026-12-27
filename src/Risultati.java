@@ -2,7 +2,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class Risultati extends JFrame {
-
     private JLabel verdetto;
     private JTextArea areaAttributi;
 
@@ -10,6 +9,7 @@ public class Risultati extends JFrame {
         super("Risultati dell'analisi :");
         setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
+        
 
         verdetto = new JLabel("", SwingConstants.CENTER);
         verdetto.setFont(new Font("SansSerif", Font.BOLD, 40));
@@ -21,12 +21,13 @@ public class Risultati extends JFrame {
         add(new JScrollPane(areaAttributi), BorderLayout.SOUTH);
 
         pack();
+        setSize(700,500);
         setLocationRelativeTo(null);
     }
 
     public void mostra(Link link) {
     areaAttributi.setText("");   // svuoto i risultati precedenti
-
+    areaAttributi.append(" IL LINK ANALIZZATO È "+link.getUrl()+" \n");
     if (link.analisiblocklist()) {
         verdetto.setText("<html><center>PERICOLOSO<br><span style='font-size:14px'>Link trovato nelle blocklist pubbliche. Non procedere!</span></center></html>");
         verdetto.setForeground(Color.RED);
@@ -38,11 +39,12 @@ public class Risultati extends JFrame {
     verdetto.setForeground(new Color(0, 120, 0));
 
     areaAttributi.append("Interrogazione tramite protocollo RDAP: ");
-    if (!link.isRDAPprotocollo()) {
+    link.risultatoanalisi();
+    if (link.isRDAPprotocollo()==false) {
         areaAttributi.append("NEGATIVO\n");
-        areaAttributi.append("Non siamo riusciti a connetterci tramite il protocollo: non è possibile ricavare informazioni.\n");
+        areaAttributi.append("Non siamo riusciti a connetterci tramite il protocollo: non è possibile ricavare informazioni.\n procedere con cautela");
     } else {
-         areaAttributi.append("POSITIVO\n ecco i dati che siamo riusciti a ricevere dal sito");
+         areaAttributi.append("POSITIVO\n ecco i dati che siamo riusciti a ricevere dal sito \n");
          areaAttributi.append("Data di creazione: " + link.getDataCreazione() + "\n");
          areaAttributi.append("Data di scadenza: " + link.getDataScadenza() + "\n");
          areaAttributi.append("Data di ultima modifica: " + link.getDataUltimaModifica() + "\n");
@@ -58,9 +60,11 @@ public class Risultati extends JFrame {
             areaAttributi.append("NON PRESENTE \n");
         }else{
             areaAttributi.append("presente in posizione \n"+link.getPopolarita());
-        }}
-        verdetto.setText("<html><center>PERICOLOSO<br><span style='font-size:14px'>\"il risultato finale dell'analisi del sito da una percentuale di pericolosità del \"+link.getPercpericolosita()+\"%\"</span></center></html>");
-        verdetto.setForeground(Color.RED);
+        }
+        String risfinale= "il risultato finale dell'analisi del sito da una percentuale di pericolosità del "+link.getPercpericolosita()+"%";
+            verdetto.setText("<html><center><br><span style='font-size:14px'>"+risfinale+"</span></center></html>");
+            verdetto.setForeground(Color.RED);
+        }
         setVisible(true);
         toFront();
     }

@@ -14,8 +14,9 @@ public class Link {
     private LocalDate dataScadenza;
     private boolean certificatoValido= false;
     private int popolarita;
-    private int percpericolosita;
+    private int percpericolosita=0;
     private boolean RDAPprotocollo;
+
     public Link(String url) {
         this.url = url;
         normalizzazione();
@@ -93,8 +94,8 @@ public class Link {
         Blocklist primodataset = new Blocklist("feed","OpenPhish");
         Blocklist secondodataset = new Blocklist("phishing-links-ACTIVE1","Phishing Database");
         
-        boolean temp1=primodataset.controlloLink(getUrl());
-        boolean temp2=secondodataset.controlloLink(getUrl());
+        boolean temp1=primodataset.controlloLink(url);
+        boolean temp2=secondodataset.controlloLink(url);
         if(temp1==true||temp2==true){
             // l'analisi non continua il sito è pericoloso viene già mostrato a schermo il risultato ... pericoloso al 100%
             System.out.println("sito ritrovato nelle blocklist pubbliche, il sito è considerato malevolo \n PERICOLO NON LO USARE!\n");
@@ -106,46 +107,60 @@ public class Link {
         }
     }
     public void risultatoanalisi(){
-        hacertificato();
-        if(certificatoValido==false)
-            percpericolosita=30;
         infodate();
+        hacertificato();
+        if(!certificatoValido){
+            percpericolosita=30;
+        }
         if (dataCreazione!=null||dataScadenza!=null){
             //conversione delle date in giorni e calcolo della differenza tra le due date con un eventuale conversione a valore assoluto perchè magari qualchè valore è negativo
             int numgiornicreaz=Math.absExact((int)(ChronoUnit.DAYS.between(dataCreazione, LocalDate.now())));
             int numgiorniscad=Math.absExact((int)(ChronoUnit.DAYS.between(dataScadenza, LocalDate.now())));
             int numgiornimod=Math.absExact((int)(ChronoUnit.DAYS.between(dataUltimaModifica, LocalDate.now())));
-            
             if(numgiornicreaz<=30){
                 percpericolosita=percpericolosita+40;
-            }else if(numgiornicreaz>30||numgiornicreaz<=180){
+            }else if(numgiornicreaz>30&&numgiornicreaz<=180){
                 percpericolosita=percpericolosita+20;
-            }else{
+            }else if(numgiornicreaz<=360){
                 percpericolosita=percpericolosita+10;
             }
 
-            if(numgiorniscad<=360){
+            if(numgiorniscad<=180){
                     percpericolosita=percpericolosita+10;
                 }
             if(numgiornimod<=7){
-                    percpericolosita=percpericolosita+10;
+                   percpericolosita=percpericolosita+10;
             }
             infotrafficolink();
             if(popolarita==0){
                 percpericolosita=percpericolosita+5;
-            }else if(popolarita<1000){
-                percpericolosita=percpericolosita-5;
+            }else if(popolarita<1000&&percpericolosita>0){
+               percpericolosita=percpericolosita-5;
             }
         }
         pericoloso=true;
     }
-    private void infotrafficolink(){
+private void infotrafficolink() {
+        popolarita = 0;
+        String host;
+        try {
+            host = URI.create(url).getHost();
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        if (host == null) {
+            return;
+        }
+
+        host = host.toLowerCase();
+        if (host.startsWith("www.")) {
+            host = host.substring(4);
+        }
+
         PopularityList p = new PopularityList();
-        if(p.controlloLink(url)==null){
-            //il link non è tra i link più popolari ... non è un grande problema ma va segnalato
-            popolarita=0;
-        }else{
-            popolarita=p.controlloLink(url);
+        Integer posizione = p.controlloLink(host);
+        if (posizione != null) {
+            popolarita = posizione;
         }
     }
     private void hacertificato(){
@@ -176,10 +191,11 @@ public class Link {
             Thread.currentThread().interrupt();
             certificatoValido = false;
         }
-        System.out.println(certificatoValido);
+        System.out.println("il cerificato risulta "+certificatoValido);
     }
     private void infodate(){
         String temp = cercaDatiurl();
+        
         if(temp!=null){
         try{
             JsonObject jsoniniziale = JsonParser.parseString(temp).getAsJsonObject(); // conversione della risposta.body() passata dal metodo di ricerca in json
@@ -214,7 +230,7 @@ public class Link {
     // il metodo aspetta la normalizzazione per evitare errori 
     private String cercaDatiurl(){
         URI urltemp = URI.create(url);
-        String urlprincipale=urltemp.getHost();
+        String urlprincipale = urltemp.getHost();
         HttpClient client = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
             .connectTimeout(Duration.ofSeconds(10))
@@ -242,7 +258,7 @@ public class Link {
             e.printStackTrace();
         }
         RDAPprotocollo=false;
-        return null;// se è arrivato fino alla fine del metodo senza restituire nulla c'è stato un errore nella richiesta
+        return null; // se è arrivato fino alla fine del metodo senza restituire nulla c'è stato un errore nella richiesta
     }
     public boolean isRDAPprotocollo() {
         return RDAPprotocollo;
