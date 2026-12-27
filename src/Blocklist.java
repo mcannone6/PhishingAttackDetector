@@ -13,9 +13,10 @@ public class Blocklist {
     public Blocklist(String nome, String creatore) {
         this.nome = nome;
         this.creatore = creatore;
+        riempiBlocklist();
     }
 
-    public void riempiBlocklist() {
+    private void riempiBlocklist() {
         // Path /datilocali/...nome del dataset.txt
         String temppercorso=""+nome+".txt";
         Path percorso=Paths.get("datilocali",temppercorso);
@@ -41,4 +42,27 @@ public class Blocklist {
             return false;
         }
     }
+    public void setadataggiornamento(LocalDate tempdata){
+            dataAggiornamento=tempdata;
+    }
+    public void getaggiornamento(){
+        System.out.println("l'ultimo aggiornamento della blocklist "+nome+" risale al : "+dataAggiornamento);
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getCreatore() {
+        return creatore;
+    }
+
+    public void setCreatore(String creatore) {
+        this.creatore = creatore;
+    }
+    
 }

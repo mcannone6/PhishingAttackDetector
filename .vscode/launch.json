@@ -8,15 +8,14 @@
             "type": "java",
             "name": "Main",
             "request": "launch",
-            "mainClass": "Main",
             "projectName": "LinkAnalyzerAndDetector_7ef5ede5"
         },
         {
             "type": "java",
             "request": "launch",
             "name": "Launch Java App",
-            "mainClass": "Main",
             "cwd": "${workspaceFolder}"
         }
+        
     ]
 }
