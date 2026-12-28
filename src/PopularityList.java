@@ -15,6 +15,10 @@ public class PopularityList {
         riempilista();
     }
 
+ public LocalDate getDataAggiornamento() {
+        return dataAggiornamento;
+    }
+
  private void riempilista() {
     Path percorso = Paths.get("datilocali", "top-1m.csv");
     try (BufferedReader reader = Files.newBufferedReader(percorso)) {
