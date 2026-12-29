@@ -61,11 +61,17 @@ public class Risultati extends JFrame {
         }else{
             areaAttributi.append("presente in posizione \n"+link.getPopolarita());
         }
-        String risfinale= "il risultato finale dell'analisi del sito da una percentuale di pericolosità del "+link.getPercpericolosita()+"%";
+        String risfinale= "il risultato finale dell'analisi del sito da una percentuale di pericolosità del "+link.getPercpericolosita()+"% \n";
             verdetto.setText("<html><center><br><span style='font-size:14px'>"+risfinale+"</span></center></html>");
             verdetto.setForeground(Color.RED);
         }
         setVisible(true);
         toFront();
+        if(link.salvaRisultatoAnalisi()){
+            areaAttributi.append(" il risultato dell'analisi è stato inserito nel database ");
+        }else{
+            areaAttributi.append(" è stato inviato il risultato al database ma qualcosa è andato storto e non si è salvato");
+        }
+
     }
 }

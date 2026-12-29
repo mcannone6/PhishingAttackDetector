@@ -8,14 +8,11 @@
             "type": "java",
             "name": "Main",
             "request": "launch",
-            "projectName": "LinkAnalyzerAndDetector_7ef5ede5"
-        },
-        {
-            "type": "java",
-            "request": "launch",
-            "name": "Launch Java App",
-            "cwd": "${workspaceFolder}"
-        }
-        
+            "projectName": "LinkAnalyzerAndDetector_7ef5ede5",
+            "mainClass":"Main",
+        "env": {
+                "DB_USER": "utentefinale",
+                "DB_PASSWORD": "Software.26"
+        }}
     ]
 }

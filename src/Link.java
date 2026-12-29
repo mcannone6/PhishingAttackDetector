@@ -3,6 +3,11 @@ import java.time.temporal.ChronoUnit;
 import java.net.URI;
 import java.net.http.*;
 import java.net.http.HttpResponse.BodyHandlers;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.io.IOException;
 import com.google.gson.*;
 public class Link {
@@ -263,5 +268,34 @@ private void infotrafficolink() {
     public boolean isRDAPprotocollo() {
         return RDAPprotocollo;
     }
-    
+    private String ricavaTipologia() {
+    if (pericoloso) {
+        return "pericoloso";          // blocklist o punteggio sopra soglia
+    } else if (percpericolosita >= 25) {   
+        return "sospetto";
+    }
+    return "affidabile";
+    }
+
+    public boolean salvaRisultatoAnalisi() {
+        String dbUrl = "jdbc:mysql://localhost:3306/memorizzalink";   // dati privati del database da configurare in locale
+        String utente = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
+
+        String sql = "INSERT INTO t1 (link, data_scansione, tipologia) VALUES (?, ?, ?)";
+
+        try (Connection conn = DriverManager.getConnection(dbUrl, utente, password);
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, this.url);
+            pstmt.setTimestamp(2, Timestamp.from(Instant.now()));
+            pstmt.setString(3, ricavaTipologia());
+            pstmt.executeUpdate();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Errore durante il salvataggio su MySQL: " + e.getMessage());
+            return false;
+        }
+    }
 }
