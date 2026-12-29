@@ -11,8 +11,8 @@
             "projectName": "LinkAnalyzerAndDetector_7ef5ede5",
             "mainClass":"Main",
         "env": {
-                "DB_USER": "utentefinale",
-                "DB_PASSWORD": "Software.26"
+                "DB_USER": "...",
+                "DB_PASSWORD": "..."
         }}
     ]
 }
