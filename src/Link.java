@@ -143,7 +143,6 @@ public class Link {
                percpericolosita=percpericolosita-5;
             }
         }
-        pericoloso=true;
     }
 private void infotrafficolink() {
         popolarita = 0;
